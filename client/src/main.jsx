@@ -95,8 +95,44 @@ function App() {
           <div className="hero-actions"><a className="button primary" href="#projects">Explore my work <ArrowUpRight size={18}/></a><a className="button secondary" href="#contact">Get in touch <Mail size={17}/></a></div>
           <div className="socials"><a href="https://github.com/techninja764" target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a><a href="#contact" aria-label="Contact"><Mail/></a><span className="social-caption">@techninja764 · Tech Ninja</span></div>
         </div>
-        <div className="hero-art" aria-label="Interactive 3D developer illustration" onMouseMove={handleTilt} onMouseLeave={resetTilt}><div className="orb orb-one"/><div className="orb orb-two"/><div className="code-card"><div className="code-top"><span/><span/><span/><b>developer.js</b></div><div className="code-lines"><p><i>01</i> <span className="pink">const</span> <span className="blue">developer</span> = {'{'}</p><p><i>02</i> &nbsp; creativity: <span className="green">true</span>,</p><p><i>03</i> &nbsp; coffee: <span className="orange">"daily"</span>,</p><p><i>04</i> &nbsp; build: <span className="orange">"something great"</span></p><p><i>05</i> {'}'}</p><p><i>06</i></p><p><i>07</i> <span className="pink">function</span> <span className="blue">create</span>() {'{'}</p><p><i>08</i> &nbsp; <span className="pink">return</span> <span className="green">"Let's build!"</span>;</p><p><i>09</i> {'}'}</p></div><div className="card-foot"><span><span className="status-dot"/> building the future</span><Code2 size={16}/></div></div><div className="float-tag tag-top"><Sparkles size={15}/> Creative thinking</div><div className="float-tag tag-bottom">⌘ &nbsp; Clean code</div></div>
-        <a className="scroll-hint" href="#about">SCROLL TO EXPLORE <span>↓</span></a>
+        <div className="hero-art holo-hero" aria-label="Futuristic armored coder interacting with holographic screens">
+          <div className="holo-stage">
+            <div className="holo-panel holo-panel-left"><span className="holo-panel-title">SYSTEM / 01</span><div className="holo-chart"><i/><i/><i/><i/><i/><i/><i/></div><span className="holo-panel-line"/><span className="holo-panel-line short"/></div>
+            <div className="holo-panel holo-panel-right"><span className="holo-panel-title">AI CORE</span><div className="holo-ring"><b/></div><span className="holo-panel-line"/><span className="holo-panel-line short"/></div>
+            <svg className="coder-svg" viewBox="0 0 520 500" role="img" aria-label="A futuristic red and gold armored developer using air-screen interfaces">
+              <defs>
+                <linearGradient id="armor" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#f3b76d"/><stop offset=".35" stopColor="#a64238"/><stop offset=".72" stopColor="#303747"/><stop offset="1" stopColor="#101522"/></linearGradient>
+                <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#f5f7ff"/><stop offset=".45" stopColor="#8293aa"/><stop offset="1" stopColor="#252d3c"/></linearGradient>
+                <linearGradient id="visor"><stop stopColor="#b9fff9"/><stop offset=".55" stopColor="#46d9e8"/><stop offset="1" stopColor="#4384d9"/></linearGradient>
+                <radialGradient id="core"><stop stopColor="#fff"/><stop offset=".3" stopColor="#66fff0"/><stop offset="1" stopColor="#3389d9" stopOpacity="0"/></radialGradient>
+              </defs>
+              <ellipse cx="260" cy="450" rx="150" ry="22" fill="#5be8e0" opacity=".14"/>
+              <g className="coder-body">
+                <path d="M210 220Q170 245 160 315L125 370Q119 390 139 396L164 386 209 330 244 282Z" fill="url(#armor)" stroke="#eeb66f" strokeWidth="3"/>
+                <path d="M310 220Q350 230 370 280L408 325Q421 341 407 355L385 357 334 321 292 276Z" fill="url(#armor)" stroke="#eeb66f" strokeWidth="3"/>
+                <path d="M216 280L205 390Q250 415 310 390L300 280Z" fill="#202838" stroke="#71839a" strokeWidth="3"/>
+                <path d="M215 385L205 438Q205 454 225 455L252 451 263 405Z" fill="url(#steel)"/><path d="M267 405L290 451 326 456Q342 450 330 435L309 385Z" fill="url(#steel)"/>
+                <path d="M198 437L251 437 264 456 204 463Q187 460 198 437Z M289 437L330 435 351 457 300 463 282 456Z" fill="#161c29" stroke="#e9b46d" strokeWidth="2"/>
+                <path d="M205 238Q248 210 314 240L331 303Q286 335 192 302Z" fill="url(#armor)" stroke="#f1c17b" strokeWidth="3"/>
+                <path d="M223 249L290 250 309 289 201 289Z" fill="#242c3b" stroke="#72839a" strokeWidth="2"/>
+                <path d="M244 260L282 260 294 282 232 282Z" fill="url(#steel)"/>
+                <circle cx="264" cy="294" r="35" fill="url(#core)"/><circle cx="264" cy="294" r="13" fill="#7dfff4" stroke="#e5ffff" strokeWidth="2"/>
+                <path d="M211 249L187 286 206 304 230 270Z M301 250L329 284 310 305 284 271Z" fill="#b64e3c" stroke="#e6b66f" strokeWidth="2"/>
+                <path d="M162 376L190 362 205 377 194 396 166 405Z M386 341L410 330 425 345 416 364 390 366Z" fill="url(#steel)" stroke="#e6b66f" strokeWidth="2"/>
+                <path d="M222 205L222 231Q264 250 302 226L302 200Z" fill="#353b4b" stroke="#e6b66f" strokeWidth="2"/>
+                <path d="M205 160Q205 112 260 105Q319 112 319 163L303 205Q260 230 220 202Z" fill="url(#armor)" stroke="#e7b66f" strokeWidth="3"/>
+                <path d="M211 156Q260 139 313 156L305 179Q260 194 219 179Z" fill="url(#visor)" stroke="#c7ffff" strokeWidth="2"/><path d="M222 157L294 157" stroke="#eaffff" strokeWidth="3"/>
+                <path d="M205 148L190 160 203 181 219 177Z M318 148L333 160 318 181 304 177Z" fill="url(#steel)" stroke="#e6b66f" strokeWidth="2"/>
+                <path d="M232 109L260 94 288 109 280 121 241 121Z" fill="#b34c3a" stroke="#f1c17b" strokeWidth="2"/>
+                <path d="M177 327Q155 342 141 371L159 384 190 353Z M353 288Q377 302 398 326L384 345 354 324Z" fill="url(#steel)" stroke="#e8b56c" strokeWidth="2"/>
+                <path d="M144 370L124 385 137 405 164 393Z M398 324L420 335 411 357 385 346Z" fill="#222b3a" stroke="#e8b56c" strokeWidth="2"/>
+                <circle cx="140" cy="395" r="8" fill="#8afff7" className="hand-energy"/><circle cx="412" cy="348" r="8" fill="#8afff7" className="hand-energy"/>
+              </g>
+              <g className="floating-code"><path d="M140 392Q168 370 193 340M412 348Q386 321 360 294" fill="none" stroke="#62e8e2" strokeWidth="2" strokeDasharray="4 8" opacity=".7"/><circle cx="193" cy="340" r="5" fill="#b8fff8"/><circle cx="360" cy="294" r="5" fill="#b8fff8"/></g>
+            </svg>
+            <div className="holo-floor"/><div className="holo-caption"><span className="status-dot"/> TECH NINJA / BUILD MODE</div>
+          </div>
+        </div><a className="scroll-hint" href="#about">SCROLL TO EXPLORE <span>↓</span></a>
       </section>
 
       <section className="section container" id="about"><div className="section-label">01 / ABOUT</div><div className="about-grid"><h2>Curious by nature.<br/><span className="muted">Developer by choice.</span></h2><div className="about-text"><p>I’m Anurag Yadav, known online as Tech Ninja. I’m a developer and technology enthusiast who enjoys problem-solving and creating useful digital experiences.</p><p>I’m currently building my skills in full-stack development and AI/ML through hands-on projects, with a focus on clean interfaces and practical solutions.</p><a className="text-link" href="#contact">More about me <ArrowUpRight size={16}/></a></div></div></section>
