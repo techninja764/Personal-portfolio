@@ -41,21 +41,46 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
 
-/* Visible floating 3D accent (also animates on touch/mobile devices) */
+
+/* Visible floating 3D accent — desktop and mobile */
+.hero-art{isolation:isolate}
 .hero-art:before{
-  content:"";position:absolute;top:7%;left:7%;width:112px;height:112px;border-radius:50%;
-  z-index:4;pointer-events:none;
-  background:radial-gradient(circle at 28% 24%,#f5f0ff 0 3%,#c9baff 8%,#9a83f6 24%,#5140a0 48%,#201b45 72%,#12131d 100%);
-  box-shadow:inset -16px -18px 28px #080912aa,inset 10px 8px 18px #ffffff55,0 20px 45px #8d7cf644;
-  animation:floatSphere 6s ease-in-out infinite;
+  content:"";
+  position:absolute;
+  width:116px;height:116px;
+  top:7%;right:8%;
+  z-index:0;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle at 28% 24%,#ffffff 0 3%,#c8fff5 5%,#75e8d8 17%,#5b8cdb 42%,#6b49b8 68%,#201a42 100%);
+  box-shadow:inset -12px -14px 24px #080b1b99,inset 7px 8px 18px #ffffff55,0 0 34px #8de8df55,0 0 80px #a78bfa2b;
+  animation:floatSphere 5s ease-in-out infinite;
 }
 .hero-art:after{
-  content:"";position:absolute;top:3%;left:3%;width:142px;height:142px;border:2px solid #a99aff9c;
-  border-radius:50%;z-index:4;pointer-events:none;
+  content:"";
+  position:absolute;
+  width:164px;height:164px;
+  top:1%;right:2%;
+  z-index:0;
+  border:1px solid #a9a5ff88;
+  border-radius:50%;
+  pointer-events:none;
+  box-shadow:0 0 18px #a78bfa22,inset 0 0 14px #6ee7d822;
   transform:rotateX(66deg) rotateZ(-28deg);
-  box-shadow:0 0 18px #a78bfa22,inset 0 0 12px #6ee7d822;
   animation:orbitRing 9s linear infinite;
 }
-@keyframes floatSphere{0%,100%{translate:0 0;transform:rotateY(-12deg) rotateX(8deg)}50%{translate:0 -18px;transform:rotateY(18deg) rotateX(-8deg)}}
-@keyframes orbitRing{from{transform:rotateX(66deg) rotateZ(-28deg)}to{transform:rotateX(66deg) rotateZ(332deg)}}
-@media(max-width:600px){.hero-art:before{width:78px;height:78px;top:2%;left:1%}.hero-art:after{width:104px;height:104px;top:-2%;left:-3%}}
+@keyframes floatSphere{
+  0%,100%{translate:0 0;transform:rotateY(-12deg) rotateX(8deg)}
+  50%{translate:0 -20px;transform:rotateY(18deg) rotateX(-8deg)}
+}
+@keyframes orbitRing{
+  from{transform:rotateX(66deg) rotateZ(-28deg)}
+  to{transform:rotateX(66deg) rotateZ(332deg)}
+}
+@media(max-width:600px){
+  .hero-art:before{width:82px;height:82px;top:1%;right:3%}
+  .hero-art:after{width:118px;height:118px;top:-3%;right:-2%}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-art:before,.hero-art:after{animation:none}
+}
