@@ -108,3 +108,69 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 @media(max-width:850px){.hero-art.holo-hero{height:430px}.holo-panel{width:118px;height:150px;padding:10px}}
 @media(max-width:600px){.hero-art.holo-hero{height:350px;margin-top:30px}.coder-svg{width:112%;left:-6%}.holo-panel{width:90px;height:120px;padding:7px;font-size:7px}.holo-panel-left{top:17%;left:-3%}.holo-panel-right{top:9%;right:-3%}.holo-chart{height:43px;gap:3px}.holo-ring{width:48px;height:48px;margin:8px auto}.holo-ring:before{inset:6px}.holo-ring:after{inset:14px}.holo-ring b{width:12px;height:12px}.holo-caption{font-size:7px;bottom:0}}
 @media(prefers-reduced-motion:reduce){.holo-stage,.coder-body,.holo-panel,.holo-ring:before,.holo-ring:after,.hand-energy{animation:none}}
+
+
+/* Hero polish: stronger depth, visible motion and cinematic lighting */
+.hero-art.holo-hero{
+  min-width:0;
+  background:
+    radial-gradient(ellipse at 50% 55%,#4ee9e51b 0%,#7162d010 35%,transparent 68%),
+    radial-gradient(ellipse at 50% 100%,#171d33aa,transparent 60%);
+  border-radius:28px;
+  -webkit-mask-image:radial-gradient(ellipse at center,black 58%,transparent 100%);
+  mask-image:radial-gradient(ellipse at center,black 58%,transparent 100%);
+}
+.holo-stage:before{
+  content:"";
+  position:absolute;inset:8% 5% 12%;
+  border:1px solid #7ef9f01c;border-radius:50%;
+  transform:rotateX(70deg) rotateZ(-12deg) translateZ(-45px);
+  box-shadow:0 0 0 18px #76f9ed05,0 0 0 38px #76f9ed04;
+  animation:heroOrbit 14s linear infinite;
+}
+.holo-stage:after{
+  content:"";
+  position:absolute;left:5%;right:5%;top:15%;height:1px;
+  background:linear-gradient(90deg,transparent,#81fff0aa,transparent);
+  box-shadow:0 0 14px #7bfff2;
+  animation:scanSweep 4.8s ease-in-out infinite;
+  opacity:.7;
+}
+.coder-svg{filter:drop-shadow(0 0 12px #4fffee1c) drop-shadow(0 26px 24px #0009)}
+.holo-panel{
+  background:linear-gradient(135deg,#6df9f01c,#151c35b8 65%,#5b69ff0c);
+  border-color:#8dfff0c4;
+  box-shadow:inset 0 0 32px #61fff01c,0 0 28px #55e9e51b,0 16px 45px #0005;
+}
+.holo-panel-left{top:18%;left:1%}
+.holo-panel-right{top:12%;right:1%}
+.holo-panel-title{text-shadow:0 0 12px #6efff0}
+.holo-chart i{animation:chartGlow 2.4s ease-in-out infinite alternate}
+.holo-chart i:nth-child(2n){animation-delay:-.7s}
+.holo-chart i:nth-child(3n){animation-delay:-1.4s}
+.holo-ring{border-color:#c1fff9;box-shadow:0 0 32px #55f4e755,inset 0 0 20px #55f4e744}
+.holo-ring b{animation:coreThrob 2s ease-in-out infinite}
+.holo-floor{height:75px;bottom:2%;border-bottom-color:#79fff088;background:radial-gradient(ellipse,#5deee03a,transparent 70%)}
+.holo-caption{bottom:1%;padding:9px 14px;border:1px solid #6efff044;border-radius:100px;background:#07121dbb;box-shadow:0 0 22px #5deee018;backdrop-filter:blur(8px)}
+@keyframes heroOrbit{to{transform:rotateX(70deg) rotateZ(348deg) translateZ(-45px)}}
+@keyframes scanSweep{0%,100%{top:12%;opacity:.15}50%{top:78%;opacity:.9}}
+@keyframes chartGlow{from{filter:brightness(.7);opacity:.65}to{filter:brightness(1.5);opacity:1}}
+@keyframes coreThrob{0%,100%{transform:scale(.8);box-shadow:0 0 12px #6afff7}50%{transform:scale(1.2);box-shadow:0 0 30px #6afff7}}
+/* Keep the requested hero motion visible even when the OS asks to reduce motion. */
+@media(prefers-reduced-motion:reduce){
+ .holo-stage{animation:stageFloat 7s ease-in-out infinite!important}
+ .coder-body{animation:coderIdle 6s ease-in-out infinite!important}
+ .holo-panel-left{animation:panelLeft 6s ease-in-out infinite!important}
+ .holo-panel-right{animation:panelRight 6.8s ease-in-out infinite!important}
+ .holo-ring:before,.holo-ring:after{animation:ringSpin 10s linear infinite!important}
+ .hand-energy{animation:energyPulse 2.2s ease-in-out infinite!important}
+ .holo-stage:before{animation:heroOrbit 18s linear infinite!important}
+ .holo-stage:after{animation:scanSweep 6s ease-in-out infinite!important}
+ .holo-chart i,.holo-ring b{animation:chartGlow 3s ease-in-out infinite alternate!important}
+}
+@media(max-width:600px){
+ .hero-art.holo-hero{border-radius:18px}
+ .holo-panel-left{left:-1%;top:19%}
+ .holo-panel-right{right:-1%;top:12%}
+ .holo-caption{letter-spacing:.6px;padding:7px 10px}
+}
