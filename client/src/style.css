@@ -39,3 +39,23 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 @keyframes projectEnter{from{opacity:0;transform:translateY(24px) rotateX(4deg) scale(.98)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
 @media(max-width:600px){body:before{display:none}.hero-art{transform:none}.code-card{transform:rotateZ(1deg)}.tilt-card:hover{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Visible floating 3D accent (also animates on touch/mobile devices) */
+.hero-art:before{
+  content:"";position:absolute;top:7%;left:7%;width:112px;height:112px;border-radius:50%;
+  z-index:4;pointer-events:none;
+  background:radial-gradient(circle at 28% 24%,#f5f0ff 0 3%,#c9baff 8%,#9a83f6 24%,#5140a0 48%,#201b45 72%,#12131d 100%);
+  box-shadow:inset -16px -18px 28px #080912aa,inset 10px 8px 18px #ffffff55,0 20px 45px #8d7cf644;
+  animation:floatSphere 6s ease-in-out infinite;
+}
+.hero-art:after{
+  content:"";position:absolute;top:3%;left:3%;width:142px;height:142px;border:2px solid #a99aff9c;
+  border-radius:50%;z-index:4;pointer-events:none;
+  transform:rotateX(66deg) rotateZ(-28deg);
+  box-shadow:0 0 18px #a78bfa22,inset 0 0 12px #6ee7d822;
+  animation:orbitRing 9s linear infinite;
+}
+@keyframes floatSphere{0%,100%{translate:0 0;transform:rotateY(-12deg) rotateX(8deg)}50%{translate:0 -18px;transform:rotateY(18deg) rotateX(-8deg)}}
+@keyframes orbitRing{from{transform:rotateX(66deg) rotateZ(-28deg)}to{transform:rotateX(66deg) rotateZ(332deg)}}
+@media(max-width:600px){.hero-art:before{width:78px;height:78px;top:2%;left:1%}.hero-art:after{width:104px;height:104px;top:-2%;left:-3%}}
