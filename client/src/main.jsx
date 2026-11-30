@@ -27,6 +27,26 @@ function App() {
     }).catch(() => {});
   }, []);
 
+  useEffect(() => {
+    const progress = document.getElementById('scroll-progress');
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+
+  useEffect(() => {
+    const move = (e) => {
+      document.documentElement.style.setProperty('--pointer-x', e.clientX + 'px');
+      document.documentElement.style.setProperty('--pointer-y', e.clientY + 'px');
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    return () => window.removeEventListener('pointermove', move);
+  }, []);
+
   const submitContact = async (e) => {
     e.preventDefault(); setLoading(true); setFormStatus('');
     try {
@@ -39,8 +59,24 @@ function App() {
     } finally { setLoading(false); }
   };
 
+  const handleTilt = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    e.currentTarget.style.setProperty('--tilt-x', ((0.5 - y) * 12) + 'deg');
+    e.currentTarget.style.setProperty('--tilt-y', ((x - 0.5) * 14) + 'deg');
+    e.currentTarget.style.setProperty('--shine-x', (x * 100) + '%');
+    e.currentTarget.style.setProperty('--shine-y', (y * 100) + '%');
+  };
+  const resetTilt = (e) => {
+    e.currentTarget.style.setProperty('--tilt-x', '0deg');
+    e.currentTarget.style.setProperty('--tilt-y', '0deg');
+    e.currentTarget.style.setProperty('--shine-x', '50%');
+    e.currentTarget.style.setProperty('--shine-y', '50%');
+  };
   const closeMenu = () => setMenuOpen(false);
   return <>
+    <div className="scroll-progress" id="scroll-progress" aria-hidden="true"/>
     <header className="nav-wrap"><nav className="nav container">
       <a className="brand" href="#home" onClick={closeMenu}><span className="brand-mark">TN</span><span>TECH NINJA<span className="dot">.</span></span></a>
       <button className="menu-toggle" aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
@@ -59,7 +95,7 @@ function App() {
           <div className="hero-actions"><a className="button primary" href="#projects">Explore my work <ArrowUpRight size={18}/></a><a className="button secondary" href="#contact">Get in touch <Mail size={17}/></a></div>
           <div className="socials"><a href="https://github.com/techninja764" target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a><a href="#contact" aria-label="Contact"><Mail/></a><span className="social-caption">@techninja764 · Tech Ninja</span></div>
         </div>
-        <div className="hero-art" aria-label="Abstract developer illustration"><div className="orb orb-one"/><div className="orb orb-two"/><div className="code-card"><div className="code-top"><span/><span/><span/><b>developer.js</b></div><div className="code-lines"><p><i>01</i> <span className="pink">const</span> <span className="blue">developer</span> = {'{'}</p><p><i>02</i> &nbsp; creativity: <span className="green">true</span>,</p><p><i>03</i> &nbsp; coffee: <span className="orange">"daily"</span>,</p><p><i>04</i> &nbsp; build: <span className="orange">"something great"</span></p><p><i>05</i> {'}'}</p><p><i>06</i></p><p><i>07</i> <span className="pink">function</span> <span className="blue">create</span>() {'{'}</p><p><i>08</i> &nbsp; <span className="pink">return</span> <span className="green">"Let's build!"</span>;</p><p><i>09</i> {'}'}</p></div><div className="card-foot"><span><span className="status-dot"/> building the future</span><Code2 size={16}/></div></div><div className="float-tag tag-top"><Sparkles size={15}/> Creative thinking</div><div className="float-tag tag-bottom">⌘ &nbsp; Clean code</div></div>
+        <div className="hero-art" aria-label="Interactive 3D developer illustration" onMouseMove={handleTilt} onMouseLeave={resetTilt}><div className="orb orb-one"/><div className="orb orb-two"/><div className="code-card"><div className="code-top"><span/><span/><span/><b>developer.js</b></div><div className="code-lines"><p><i>01</i> <span className="pink">const</span> <span className="blue">developer</span> = {'{'}</p><p><i>02</i> &nbsp; creativity: <span className="green">true</span>,</p><p><i>03</i> &nbsp; coffee: <span className="orange">"daily"</span>,</p><p><i>04</i> &nbsp; build: <span className="orange">"something great"</span></p><p><i>05</i> {'}'}</p><p><i>06</i></p><p><i>07</i> <span className="pink">function</span> <span className="blue">create</span>() {'{'}</p><p><i>08</i> &nbsp; <span className="pink">return</span> <span className="green">"Let's build!"</span>;</p><p><i>09</i> {'}'}</p></div><div className="card-foot"><span><span className="status-dot"/> building the future</span><Code2 size={16}/></div></div><div className="float-tag tag-top"><Sparkles size={15}/> Creative thinking</div><div className="float-tag tag-bottom">⌘ &nbsp; Clean code</div></div>
         <a className="scroll-hint" href="#about">SCROLL TO EXPLORE <span>↓</span></a>
       </section>
 
@@ -67,7 +103,7 @@ function App() {
 
       <section className="section skills-section" id="skills"><div className="container"><div className="section-label">02 / TOOLKIT</div><div className="section-heading"><h2>Skills & technologies</h2><p>The tools I use to turn ideas into reality.</p></div><div className="skill-list">{skills.map((skill, i) => <span className="skill-pill" key={skill}><span>{String(i + 1).padStart(2, '0')}</span>{skill}</span>)}</div></div></section>
 
-      <section className="section container" id="projects"><div className="section-label">03 / SELECTED WORK</div><div className="section-heading projects-heading"><div><h2>Projects that speak.</h2><p>A selection of things I've explored and built.</p></div><span className="project-count">{String(projects.length).padStart(2, '0')} PROJECTS</span></div><div className="project-grid">{projects.map((project, i) => <article className="project-card" key={project._id || project.title}><div className={`project-visual visual-${i % 3}`}><span className="project-number">0{i + 1}</span><div className="visual-symbol">{i % 3 === 0 ? <Code2/> : i % 3 === 1 ? <Sparkles/> : <ArrowUpRight/>}</div><span className="visual-caption">{project.category || 'Development'}</span></div><div className="project-content"><div className="project-title-row"><h3>{project.title}</h3><a href={project.link || 'https://github.com/'} target="_blank" rel="noreferrer" aria-label={`Open ${project.title}`}><ExternalLink size={18}/></a></div><p>{project.description}</p><div className="tech-tags">{(project.tech || []).map(t => <span key={t}>{t}</span>)}</div></div></article>)}</div></section>
+      <section className="section container" id="projects"><div className="section-label">03 / SELECTED WORK</div><div className="section-heading projects-heading"><div><h2>Projects that speak.</h2><p>A selection of things I've explored and built.</p></div><span className="project-count">{String(projects.length).padStart(2, '0')} PROJECTS</span></div><div className="project-grid">{projects.map((project, i) => <article className="project-card tilt-card" key={project._id || project.title} onMouseMove={handleTilt} onMouseLeave={resetTilt} style={{ animationDelay: (i * 90) + "ms" }}><div className={`project-visual visual-${i % 3}`}><span className="project-number">0{i + 1}</span><div className="visual-symbol">{i % 3 === 0 ? <Code2/> : i % 3 === 1 ? <Sparkles/> : <ArrowUpRight/>}</div><span className="visual-caption">{project.status || project.category || 'Development'}</span></div><div className="project-content"><div className="project-title-row"><h3>{project.title}</h3><a href={project.link || 'https://github.com/techninja764'} target="_blank" rel="noreferrer" aria-label={`Open ${project.title}`}><ExternalLink size={18}/></a></div><p>{project.description}</p><div className="tech-tags">{(project.tech || []).map(t => <span key={t}>{t}</span>)}</div></div></article>)}</div></section>
 
       <section className="contact-section" id="contact"><div className="container contact-grid"><div><div className="section-label">04 / CONTACT</div><h2>Have an idea?<br/><span className="gradient-text">Let's make it real.</span></h2><p>Have a project in mind, an opportunity, or just want to say hello? My inbox is always open.</p><a className="email-link" href="https://github.com/techninja764" target="_blank" rel="noreferrer">GitHub · @techninja764 <ArrowUpRight size={18}/></a></div><form className="contact-form" onSubmit={submitContact}><label>Your name<input required minLength="2" value={form.name} onChange={e => setForm({...form, name: e.target.value})} placeholder="What's your name?"/></label><label>Email address<input required type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} placeholder="you@example.com"/></label><label>Your message<textarea required minLength="10" rows="4" value={form.message} onChange={e => setForm({...form, message: e.target.value})} placeholder="Tell me a little about it..."/></label><button className="button primary submit-btn" disabled={loading}>{loading ? 'Sending...' : 'Send message'} <Send size={16}/></button>{formStatus && <p className="form-status" role="status">{formStatus}</p>}</form></div></section>
     </main>
