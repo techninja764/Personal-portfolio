@@ -84,3 +84,27 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;back
 @media(prefers-reduced-motion:reduce){
   .hero-art:before,.hero-art:after{animation:none}
 }
+
+/* Cinematic holographic coding scene */
+.hero-art.holo-hero{height:490px;perspective:1200px;overflow:visible;isolation:isolate}
+.hero-art.holo-hero:before,.hero-art.holo-hero:after{display:none}
+.holo-stage{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:stageFloat 6s ease-in-out infinite}
+.coder-svg{position:absolute;z-index:3;width:100%;height:100%;inset:0;overflow:visible;filter:drop-shadow(0 18px 22px #0008);transform:translateZ(35px)}
+.coder-body{transform-origin:260px 260px;animation:coderIdle 5s ease-in-out infinite}
+.holo-panel{position:absolute;z-index:2;width:142px;height:174px;border:1px solid #78f9f0aa;border-radius:12px;background:linear-gradient(145deg,#4bdedc16,#637aff08);box-shadow:inset 0 0 24px #4bdedc13,0 0 28px #45d9df17;backdrop-filter:blur(4px);color:#b8fff8;font:9px 'DM Mono';padding:13px}
+.holo-panel-left{left:0;top:22%;transform:rotateY(18deg) rotateX(4deg) translateZ(65px);animation:panelLeft 5s ease-in-out infinite}
+.holo-panel-right{right:0;top:15%;transform:rotateY(-18deg) rotateX(4deg) translateZ(85px);animation:panelRight 5.8s ease-in-out infinite}
+.holo-panel-title{letter-spacing:1.4px}.holo-chart{height:72px;display:flex;align-items:end;gap:6px;padding:10px 2px;border-bottom:1px solid #76f9ed55;margin:6px 0 12px}.holo-chart i{display:block;flex:1;background:linear-gradient(#8ffff2,#4389db55);border-radius:3px 3px 0 0;box-shadow:0 0 8px #69fff055}.holo-chart i:nth-child(1){height:30%}.holo-chart i:nth-child(2){height:58%}.holo-chart i:nth-child(3){height:42%}.holo-chart i:nth-child(4){height:82%}.holo-chart i:nth-child(5){height:65%}.holo-chart i:nth-child(6){height:95%}.holo-chart i:nth-child(7){height:72%}
+.holo-panel-line{display:block;height:3px;width:85%;margin:8px 0;background:#8ffff277;border-radius:2px}.holo-panel-line.short{width:52%;opacity:.45}
+.holo-ring{width:72px;height:72px;margin:12px auto 9px;border:1px solid #8ffff2aa;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 20px #55f4e733,inset 0 0 15px #55f4e722}.holo-ring:before,.holo-ring:after{content:"";position:absolute;border:1px dashed #78f9f0aa;border-radius:50%;inset:9px;animation:ringSpin 7s linear infinite}.holo-ring:after{inset:20px;border-style:solid;animation-direction:reverse}.holo-ring b{width:18px;height:18px;border-radius:50%;background:#bafff8;box-shadow:0 0 20px #6afff7}
+.holo-floor{position:absolute;z-index:1;left:10%;right:10%;bottom:5%;height:55px;background:radial-gradient(ellipse,#5deee022,transparent 68%);border-bottom:1px solid #69eee833;transform:rotateX(68deg) translateZ(-25px)}
+.holo-caption{position:absolute;z-index:4;bottom:2%;left:50%;transform:translateX(-50%);white-space:nowrap;font:9px 'DM Mono';letter-spacing:1.2px;color:#a7f9ef;display:flex;align-items:center;gap:8px;text-shadow:0 0 12px #57eee7}
+.hand-energy{filter:drop-shadow(0 0 9px #6ffff8);animation:energyPulse 1.8s ease-in-out infinite}
+@keyframes stageFloat{0%,100%{transform:rotateY(-3deg) translateY(0)}50%{transform:rotateY(3deg) translateY(-8px)}}
+@keyframes coderIdle{0%,100%{transform:translateY(0) rotateZ(0)}50%{transform:translateY(-4px) rotateZ(.6deg)}}
+@keyframes panelLeft{0%,100%{translate:0 0}50%{translate:-5px -9px}}
+@keyframes panelRight{0%,100%{translate:0 0}50%{translate:5px -12px}}
+@keyframes ringSpin{to{transform:rotate(360deg)}}@keyframes energyPulse{0%,100%{opacity:.65;scale:.85}50%{opacity:1;scale:1.25}}
+@media(max-width:850px){.hero-art.holo-hero{height:430px}.holo-panel{width:118px;height:150px;padding:10px}}
+@media(max-width:600px){.hero-art.holo-hero{height:350px;margin-top:30px}.coder-svg{width:112%;left:-6%}.holo-panel{width:90px;height:120px;padding:7px;font-size:7px}.holo-panel-left{top:17%;left:-3%}.holo-panel-right{top:9%;right:-3%}.holo-chart{height:43px;gap:3px}.holo-ring{width:48px;height:48px;margin:8px auto}.holo-ring:before{inset:6px}.holo-ring:after{inset:14px}.holo-ring b{width:12px;height:12px}.holo-caption{font-size:7px;bottom:0}}
+@media(prefers-reduced-motion:reduce){.holo-stage,.coder-body,.holo-panel,.holo-ring:before,.holo-ring:after,.hand-energy{animation:none}}
